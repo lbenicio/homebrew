@@ -234,6 +234,27 @@ test("ignores unsupported ranges and returns 416 for unsatisfiable ranges", asyn
   assert.equal(unsatisfiable.headers.get("content-range"), "bytes */10");
 });
 
+test("treats zero-length suffix ranges as unsupported and rejects reversed ranges", async () => {
+  const { env } = createEnvironment();
+  const zeroSuffix = await worker.fetch(
+    request("/v1/downloads/example/1.0/App.dmg", {
+      headers: { Range: "bytes=-0" },
+    }),
+    env,
+  );
+  assert.equal(zeroSuffix.status, 200);
+  assert.equal(await zeroSuffix.text(), body.toString());
+
+  const reversed = await worker.fetch(
+    request("/v1/downloads/example/1.0/App.dmg", {
+      headers: { Range: "bytes=6-2" },
+    }),
+    env,
+  );
+  assert.equal(reversed.status, 416);
+  assert.equal(reversed.headers.get("content-range"), "bytes */10");
+});
+
 test("ignores a range when If-Range does not match", async () => {
   const { calls, env } = createEnvironment();
   const response = await worker.fetch(
@@ -246,6 +267,19 @@ test("ignores a range when If-Range does not match", async () => {
   assert.equal(response.status, 200);
   assert.equal(await response.text(), body.toString());
   assert.equal(calls.get[0].options, undefined);
+});
+
+test("requires an exact strong ETag for If-Range", async () => {
+  const { env } = createEnvironment();
+  const response = await worker.fetch(
+    request("/v1/downloads/example/1.0/App.dmg", {
+      headers: { Range: "bytes=0-1", "If-Range": `W/${etag}` },
+    }),
+    env,
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), body.toString());
 });
 
 test("uses HTTP dates in If-Range to decide whether to serve a range", async () => {
