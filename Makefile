@@ -59,7 +59,7 @@ preview: build ## Preview the Worker locally
 	npx wrangler dev --config wrangler.jsonc
 
 deploy: ## Deploy the Worker to Cloudflare
-	$(NPM) run deploy
+	bash scripts/deploy.sh
 
 migrate: ## Homebrew Worker does not define database migrations
 	@echo 'No database migrations are defined for $(APP).'

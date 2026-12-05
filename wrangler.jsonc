@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "homebrew",
+// Cloudflare Workers Builds deploy command: bash scripts/deploy.sh
   "main": "src/index.ts",
   "compatibility_date": "2026-11-15",
   "workers_dev": false,
