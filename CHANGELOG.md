@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Expose `/health`, `/health/ping`, and `/health/version` endpoints.
 - Add the Suohai `0.1.0` Cask with a SHA-256-pinned download from the R2-backed Worker.
 - Add the SlowQuitApps `0.8.2` Cask with a SHA-256-pinned download from the R2-backed Worker.
 - Add the Quick Look Image Size `3.0` Cask with a SHA-256-pinned download for the unsigned local build.

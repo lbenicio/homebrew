@@ -1,5 +1,6 @@
 interface Env {
   APP_FILES: R2Bucket;
+  APP_VERSION: string;
 }
 
 interface ByteRange {
@@ -175,10 +176,27 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/health" && (request.method === "GET" || request.method === "HEAD")) {
-      return request.method === "HEAD"
-        ? new Response(null, { status: 200, headers: { "Content-Type": "application/json" } })
-        : Response.json({ status: "ok" }, { status: 200 });
+    if (["/health", "/health/ping", "/health/version"].includes(url.pathname)) {
+      const headers = {
+        "Cache-Control": "no-store, max-age=0",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+      };
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response(
+          request.method === "HEAD" ? null : JSON.stringify({ error: "Method not allowed" }),
+          { status: 405, headers: { ...headers, Allow: "GET, HEAD" } },
+        );
+      }
+
+      const body =
+        url.pathname === "/health/version"
+          ? { service: "homebrew", version: env.APP_VERSION }
+          : { service: "homebrew", status: "ok" };
+      return new Response(request.method === "HEAD" ? null : JSON.stringify(body), {
+        status: 200,
+        headers,
+      });
     }
 
     if (request.method !== "GET" && request.method !== "HEAD") {
