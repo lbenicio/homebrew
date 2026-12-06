@@ -8,7 +8,7 @@
   "preview_urls": false,
   "routes": [
     {
-      "pattern": "homebrew.lbenicio.dev",
+      "pattern": "brew.lbenicio.dev",
       "custom_domain": true
     }
   ],
