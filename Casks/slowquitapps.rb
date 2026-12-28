@@ -2,7 +2,7 @@ cask "slowquitapps" do
   version "0.8.2"
   sha256 "94ae490f7754926a7caa3275534bc6ee625b60a9349acb92fd18c829ef60e340"
 
-  url "https://homebrew.lbenicio.dev/v1/downloads/slowquitapps/#{version}/SlowQuitApps-#{version}.dmg"
+  url "https://brew.lbenicio.dev/v1/downloads/slowquitapps/#{version}/SlowQuitApps-#{version}.dmg"
   name "SlowQuitApps"
   desc "Add a hold delay to the macOS Command-Q shortcut"
   homepage "https://github.com/dteoh/SlowQuitApps"
