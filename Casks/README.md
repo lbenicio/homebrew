@@ -17,7 +17,7 @@ homebrew/applications/<app>/<version>/<filename>
 The Worker serves those objects at:
 
 ```text
-https://homebrew.lbenicio.dev/v1/downloads/<app>/<version>/<filename>
+https://brew.lbenicio.dev/v1/downloads/<app>/<version>/<filename>
 ```
 
 Use the deployed Worker hostname in each Cask URL. Keep app slugs, version path segments, and filenames URL-safe. See the [Homebrew Cask Cookbook](https://docs.brew.sh/Cask-Cookbook) for Cask stanzas and artifact syntax.
